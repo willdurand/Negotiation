@@ -20,7 +20,7 @@ abstract class BaseAccept
     private $value;
 
     /**
-     * @var array
+     * @var array<string, string>
      */
     private $parameters;
 
@@ -82,7 +82,7 @@ abstract class BaseAccept
     }
 
     /**
-     * @return array
+     * @return array<string, string>
      */
     public function getParameters()
     {
@@ -90,10 +90,10 @@ abstract class BaseAccept
     }
 
     /**
-     * @param string $key
-     * @param mixed  $default
+     * @param string      $key
+     * @param string|null $default
      *
-     * @return string|null
+     * @return string|null
      */
     public function getParameter($key, $default = null)
     {
@@ -103,7 +103,7 @@ abstract class BaseAccept
     /**
      * @param string $key
      *
-     * @return boolean
+     * @return bool
      */
     public function hasParameter($key)
     {
@@ -111,9 +111,9 @@ abstract class BaseAccept
     }
 
     /**
+     * @param string|null $acceptPart
      *
-     * @param  string|null $acceptPart
-     * @return array
+     * @return array{string, array<string, string>}
      */
     private function parseParameters($acceptPart)
     {
@@ -140,7 +140,7 @@ abstract class BaseAccept
     }
 
     /**
-     * @param string $parameters
+     * @param array<string, string> $parameters
      *
      * @return string
      */
