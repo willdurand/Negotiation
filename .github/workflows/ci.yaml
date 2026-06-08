@@ -23,7 +23,7 @@ jobs:
           - "8.5"
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - name: "Install PHP ${{ matrix.php-version }}"
         uses: "shivammathur/setup-php@v2"
