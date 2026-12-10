@@ -55,6 +55,15 @@ class LanguageNegotiatorTest extends TestCase
             array('fr-FR, en-US;q=0.8', array('fr'), 'fr'),
             array('fr-FR, en-US;q=0.8', array('fr', 'en-US'), 'fr'),
             array('fr-FR, en-US;q=0.8', array('fr-CA', 'en'), 'en'),
+            # Quality of zero means "not acceptable"
+            array('en;q=0', array('zh-CN', 'zh-TW', 'en'), null),
+            array('fr,en;q=0', array('zh-CN', 'zh-TW', 'en'), null),
+            array('*;q=0', array('zh-CN', 'zh-TW', 'en'), null),
+            array('*,en;q=0', array('en'), null),
+            array('*,en;q=0', array('en', 'fr'), 'fr'),
+            array('en;q=0,zh-TW;q=0.8', array('zh-CN', 'zh-TW', 'en'), 'zh-TW'),
+            array('zh-CN;q=0,*;q=0.8', array('zh-CN', 'zh-TW', 'en'), 'zh-TW'),
+            array('en,*;q=0', array('zh-CN', 'zh-TW', 'en'), 'en'),
         );
     }
 

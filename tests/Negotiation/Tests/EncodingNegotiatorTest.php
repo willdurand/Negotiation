@@ -45,6 +45,10 @@ class EncodingNegotiatorTest extends TestCase
             array('gzip;q=0.7, identity; q=0.5, *;q=0.7', array('gzip', 'foo'), 'gzip'),
             # Quality of source factors
             array('gzip;q=0.7,identity', array('identity;q=0.5', 'gzip;q=0.9'), 'gzip;q=0.9'),
+            # Quality of zero means "not acceptable"
+            array('gzip;q=0', array('gzip'), null),
+            array('gzip;q=1.0, identity; q=0.5, *;q=0', array('br'), null),
+            array('*, gzip;q=0', array('gzip', 'br'), 'br'),
         );
     }
 

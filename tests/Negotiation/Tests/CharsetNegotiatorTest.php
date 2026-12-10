@@ -92,6 +92,13 @@ class CharsetNegotiatorTest extends TestCase
         $this->assertNull($this->negotiator->getBest($acceptCharset, $priorities));
     }
 
+    public function testGetBestIgnoresZeroQuality()
+    {
+        $this->assertNull($this->negotiator->getBest('utf-8;q=0', array('utf-8')));
+        $this->assertNull($this->negotiator->getBest('*;q=0', array('utf-8')));
+        $this->assertSame('iso-8859-1', $this->negotiator->getBest('*, utf-8;q=0', array('utf-8', 'iso-8859-1'))->getValue());
+    }
+
     public function testGetBestRespectsQualityOfSource()
     {
         $accept = $this->negotiator->getBest('utf-8;q=0.5,iso-8859-1', array('iso-8859-1;q=0.3', 'utf-8;q=0.9', 'utf-16;q=1.0'));

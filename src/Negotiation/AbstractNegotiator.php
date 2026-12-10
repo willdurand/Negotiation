@@ -44,6 +44,9 @@ abstract class AbstractNegotiator
         }
         $matches         = $this->findMatches($acceptedHeaders, $acceptedPriorities);
         $specificMatches = array_reduce($matches, 'Negotiation\AcceptMatch::reduce', []);
+        $specificMatches = array_filter($specificMatches, function (AcceptMatch $match) {
+            return $match->quality > 0;
+        });
 
         usort($specificMatches, 'Negotiation\AcceptMatch::compare');
 
